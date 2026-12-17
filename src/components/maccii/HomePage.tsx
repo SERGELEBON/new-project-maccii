@@ -88,14 +88,14 @@ export function HomePage() {
     <div>
       {/* ================= HERO ================= */}
       <section className="relative bg-charcoal text-white">
-        <div className="relative h-[620px] md:h-[680px] overflow-hidden">
+        <div className="relative h-[620px] md:h-[680px] overflow-hidden bg-charcoal">
           {d.hero.map((s, i) => (
             <div
               key={i}
               className={`absolute inset-0 transition-opacity duration-1000 ${i === hero.idx ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
             >
-              <Img src={s.image} alt={s.title} className="absolute inset-0 w-full h-full object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/30 to-black/10" />
+              <Img src={s.image} alt={s.title} className="absolute inset-y-0 right-0 w-full md:w-[58%] h-full object-contain object-right" />
+              <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-black/10" />
               <div className="relative mx-auto max-w-[1400px] px-5 lg:px-14 h-full flex flex-col justify-center">
                 <h1 className="text-[44px] md:text-[64px] lg:text-[74px] font-bold leading-[1.04] max-w-4xl t-fade-up">
                   {s.title}

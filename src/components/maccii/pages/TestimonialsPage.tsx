@@ -14,7 +14,7 @@ export function TestimonialsPage() {
 
   return (
     <div>
-      <PageHero title={d.hero.title} subtitle={d.hero.subtitle} image="/images/histoire.png" breadcrumb={[lang === 'fr' ? 'Accueil' : 'Home', d.hero.title]} />
+      <PageHero title={d.hero.title} subtitle={d.hero.subtitle} image="/images/maccii/photo-21.jpg" breadcrumb={[lang === 'fr' ? 'Accueil' : 'Home', d.hero.title]} />
 
       {/* Stats */}
       <section className="py-14 bg-white">
@@ -100,7 +100,7 @@ export function TestimonialsPage() {
         </div>
       </section>
 
-      <CtaBanner title={d.cta.title} button={t.howToSupport} image="/images/benevoles.png" href="/volunteer" />
+      <CtaBanner title={d.cta.title} button={t.howToSupport} image="/images/maccii/photo-21.jpg" href="/volunteer" />
     </div>
   );
 }

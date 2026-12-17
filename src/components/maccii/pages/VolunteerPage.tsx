@@ -26,7 +26,7 @@ export function VolunteerPage() {
 
   return (
     <div>
-      <PageHero title={d.hero.title} subtitle={d.hero.subtitle} image="/images/benevoles.png" breadcrumb={[fr ? 'Accueil' : 'Home', d.hero.title]} />
+      <PageHero title={d.hero.title} subtitle={d.hero.subtitle} image="/images/maccii/photo-21.jpg" breadcrumb={[fr ? 'Accueil' : 'Home', d.hero.title]} />
 
       {/* Avantages */}
       <section className="py-16 bg-white">

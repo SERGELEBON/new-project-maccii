@@ -46,7 +46,7 @@ export function AboutPage() {
       <section className="py-16 bg-white">
         <div className="mx-auto max-w-[1400px] px-5 lg:px-10 grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-14 items-center">
           <div className="relative">
-            <Img src={d.fondateur.image} alt={d.fondateur.title} className="w-full h-[480px] object-cover rounded-3xl shadow-xl" />
+            <Img src={d.fondateur.image} alt={d.fondateur.title} className="w-full h-[480px] object-contain bg-mlight rounded-3xl shadow-xl" />
             <div className="absolute -bottom-6 -right-4 bg-primary text-white rounded-2xl px-7 py-5 shadow-xl">
               <p className="font-bold text-[18px]">{d.fondateur.signature}</p>
               <p className="text-[13px] text-white/85 mt-1">{d.fondateur.role}</p>
@@ -63,24 +63,22 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* Notre Équipe */}
-      <section className="py-16 bg-mlight">
+      {/* Galerie des photos transmises */}
+      <section className="py-16 bg-white" aria-labelledby="maccii-gallery-title">
         <div className="mx-auto max-w-[1400px] px-5 lg:px-10">
-          <div className="text-center mb-12">
-            <h2 className="text-[32px] md:text-[38px] font-bold text-ink">{d.equipe.title}</h2>
-            <p className="mt-3 text-[16px] text-mgray">{d.equipe.subtitle}</p>
+          <div className="text-center mb-10">
+            <h2 id="maccii-gallery-title" className="text-[32px] md:text-[38px] font-bold text-ink">{lang === 'fr' ? 'MAC.CII en images' : 'MAC.CII in pictures'}</h2>
+            <p className="mt-3 text-[16px] text-mgray">{lang === 'fr' ? 'Rencontres, activités et savoir-faire partagés.' : 'Meetings, activities and shared know-how.'}</p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-[1100px] mx-auto">
-            {d.equipe.members.map((m, i) => (
-              <div key={i} className="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow text-center">
-                <Img src={m.image} alt={m.name} className="w-full h-[300px] object-cover" />
-                <div className="p-7">
-                  <h3 className="text-[20px] font-bold text-ink">{m.name}</h3>
-                  <p className="text-[14px] font-semibold text-primary mt-1">{m.role}</p>
-                  <p className="mt-3 text-[14px] leading-relaxed text-mgray">{m.bio}</p>
-                </div>
-              </div>
-            ))}
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            {Array.from({ length: 24 }, (_, i) => {
+              const number = String(i + 1).padStart(2, '0');
+              const caption = lang === 'fr' ? `Photo ${i + 1} — activités et rencontres de MAC.CII` : `Photo ${i + 1} — MAC.CII activities and meetings`;
+              return <figure key={number} className="overflow-hidden rounded-2xl bg-mlight">
+                <Img src={`/images/maccii/photo-${number}.jpg`} alt={caption} className="w-full aspect-[4/3] object-cover" />
+                <figcaption className="px-3 py-2 text-xs text-mgray">{caption}</figcaption>
+              </figure>;
+            })}
           </div>
         </div>
       </section>
@@ -99,7 +97,7 @@ export function AboutPage() {
       <CtaBanner
         title={lang === 'fr' ? 'Rejoignez notre mission' : 'Join our mission'}
         button={lang === 'fr' ? 'Devenir bénévole' : 'Become a volunteer'}
-        image="/images/benevoles.png"
+        image="/images/maccii/photo-21.jpg"
         href="/volunteer"
       />
     </div>

@@ -21,7 +21,7 @@ export function ContactPage() {
 
   return (
     <div>
-      <PageHero title={d.hero.title} subtitle={d.hero.subtitle} image="/images/contact.png" breadcrumb={[fr ? 'Accueil' : 'Home', d.hero.title]} />
+      <PageHero title={d.hero.title} subtitle={d.hero.subtitle} image="/images/maccii/photo-20.jpg" breadcrumb={[fr ? 'Accueil' : 'Home', d.hero.title]} />
 
       <section className="py-16 bg-white">
         <div className="mx-auto max-w-[1400px] px-5 lg:px-10 grid grid-cols-1 lg:grid-cols-[1.2fr_0.8fr] gap-14">
@@ -85,7 +85,7 @@ export function ContactPage() {
         </div>
       </section>
 
-      <CtaBanner title={d.cta.title} button={t.howToSupport} image="/images/benevoles.png" href="/volunteer" />
+      <CtaBanner title={d.cta.title} button={t.howToSupport} image="/images/maccii/photo-21.jpg" href="/volunteer" />
     </div>
   );
 }

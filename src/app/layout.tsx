@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     title: "MAC.CI - Organisation d'Aide et de Développement en Côte d'Ivoire",
     description:
       "Œuvrant pour un développement durable et inclusif en Côte d'Ivoire depuis 2015.",
-    images: ["/images/hero-education.png"],
+    images: ["/images/maccii/photo-22.jpg"],
   },
 };
 

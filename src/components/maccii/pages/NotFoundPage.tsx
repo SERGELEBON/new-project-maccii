@@ -12,7 +12,7 @@ export function NotFoundPage() {
   const d = NOTFOUND[lang];
   return (
     <div>
-      <PageHero title="404" image="/images/contact.png" breadcrumb={['MAC.CII', '404']} />
+      <PageHero title="404" image="/images/maccii/photo-20.jpg" breadcrumb={['MAC.CII', '404']} />
       <section className="py-20 bg-white text-center">
         <div className="mx-auto max-w-[700px] px-5">
           <p className="text-[64px] font-extrabold text-primary leading-none mb-4">404</p>

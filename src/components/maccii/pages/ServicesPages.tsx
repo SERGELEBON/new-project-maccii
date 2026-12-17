@@ -24,16 +24,16 @@ export function ServicesPage() {
   const services = getServices(lang);
   const stats = fr
     ? [
-        { n: '5,000+', label: 'Bénéficiaires directs' },
-        { n: '25', label: 'Communautés partenaires' },
-        { n: '98%', label: 'Taux de réussite' },
-        { n: '50+', label: 'Bénévoles actifs' },
+        { n: '2016', label: 'Année de la vision fondatrice' },
+        { n: '4', label: 'Axes décrits par MAC.CII' },
+        { n: '3', label: 'Groupes vulnérables explicitement cités' },
+        { n: '1', label: 'Objectif : autonomie et dignité' },
       ]
     : [
-        { n: '5,000+', label: 'Direct beneficiaries' },
-        { n: '25', label: 'Partner communities' },
-        { n: '98%', label: 'Success rate' },
-        { n: '50+', label: 'Active volunteers' },
+        { n: '2016', label: 'Year of the founding vision' },
+        { n: '4', label: 'Areas described by MAC.CII' },
+        { n: '3', label: 'Vulnerable groups explicitly mentioned' },
+        { n: '1', label: 'Goal: autonomy and dignity' },
       ];
 
   return (
@@ -41,9 +41,9 @@ export function ServicesPage() {
       <PageHero
         title={fr ? 'Nos Actions' : 'Our Actions'}
         subtitle={fr
-          ? 'Découvrez comment nous transformons les vies dans les communautés ivoiriennes à travers nos programmes innovants.'
-          : 'Discover how we transform lives in Ivorian communities through our innovative programs.'}
-        image="/images/actions-phares.png"
+          ? 'Formation et éducation, redynamisation du commerce, autonomisation et santé.'
+          : 'Training and education, revitalizing commerce, empowerment and health.'}
+        image="/images/maccii/photo-23.jpg"
         breadcrumb={[fr ? 'Accueil' : 'Home', fr ? 'Nos Actions' : 'Our Actions']}
       />
 
@@ -54,8 +54,8 @@ export function ServicesPage() {
           </p>
           <h2 className="text-[26px] md:text-[32px] font-bold text-ink mb-12 max-w-3xl leading-snug">
             {fr
-              ? 'Six axes d’intervention stratégiques pour répondre aux besoins essentiels des communautés.'
-              : 'Six strategic areas of intervention to meet the essential needs of communities.'}
+            ? 'Quatre axes d’intervention pour accompagner les gens de métiers et les personnes en situation de vulnérabilité.'
+              : 'Four areas of action supporting tradespeople and people in vulnerable situations.'}
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
@@ -105,7 +105,7 @@ export function ServicesPage() {
       <CtaBanner
         title={fr ? 'Prêt à agir ?' : 'Ready to act?'}
         button={fr ? 'Devenir bénévole' : 'Become a volunteer'}
-        image="/images/benevoles.png"
+        image="/images/maccii/photo-21.jpg"
         href="/volunteer"
       />
     </div>
@@ -222,7 +222,7 @@ export function ServiceDetailPage({ slug }: { slug: string }) {
       <CtaBanner
         title={fr ? 'Prêt à agir ?' : 'Ready to act?'}
         button={fr ? 'Devenir bénévole' : 'Become a volunteer'}
-        image="/images/benevoles.png"
+        image="/images/maccii/photo-21.jpg"
         href="/volunteer"
       />
     </div>
