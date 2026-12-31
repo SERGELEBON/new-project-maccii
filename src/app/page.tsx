@@ -4,7 +4,7 @@
    Routeur unique basé sur le hash (#/chemin, /en pour l'anglais). */
 import { useEffect } from 'react';
 import { RouterProvider, useRouter } from '@/lib/router';
-import { Header, DonateTab } from '@/components/maccii/Header';
+import { Header, DonateTab, WhatsAppFloat } from '@/components/maccii/Header';
 import { Footer } from '@/components/maccii/Footer';
 import { HomePage } from '@/components/maccii/HomePage';
 import { AboutPage } from '@/components/maccii/pages/AboutPage';
@@ -64,6 +64,7 @@ function Router() {
       <main className="grow">{content}</main>
       <Footer />
       <DonateTab />
+      <WhatsAppFloat />
     </div>
   );
 }

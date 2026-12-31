@@ -771,7 +771,7 @@ export const CONTACT_FR = {
   infoTitle: 'Informations de contact',
   infos: [
     { icon: 'mapPin', title: 'Adresse', lines: ['Abidjan, Côte d’Ivoire', 'Plateau, Rue des Jardins'] },
-    { icon: 'phone', title: 'Téléphone', lines: ['+225 07 01 02 03 04', '+225 07 05 06 07 08'] },
+    { icon: 'phone', title: 'Téléphone / WhatsApp', lines: ['+225 07 01 02 03 04', '+225 07 05 06 07 08'] },
     { icon: 'envelope', title: 'Email', lines: ['contact@mac.ci', 'info@mac.ci'] },
     { icon: 'clock', title: 'Heures d’ouverture', lines: ['Lundi - Vendredi : 8h00 - 17h00', 'Samedi : 9h00 - 12h00', 'Dimanche : Fermé'] },
   ],
@@ -790,7 +790,7 @@ export const CONTACT_EN = {
   infoTitle: 'Contact information',
   infos: [
     { icon: 'mapPin', title: 'Address', lines: ['Abidjan, Côte d’Ivoire', 'Plateau, Rue des Jardins'] },
-    { icon: 'phone', title: 'Phone', lines: ['+225 07 01 02 03 04', '+225 07 05 06 07 08'] },
+    { icon: 'phone', title: 'Phone / WhatsApp', lines: ['+225 07 01 02 03 04', '+225 07 05 06 07 08'] },
     { icon: 'envelope', title: 'Email', lines: ['contact@mac.ci', 'info@mac.ci'] },
     { icon: 'clock', title: 'Opening hours', lines: ['Monday - Friday: 8:00 AM - 5:00 PM', 'Saturday: 9:00 AM - 12:00 PM', 'Sunday: Closed'] },
   ],
