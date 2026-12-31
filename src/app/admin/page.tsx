@@ -1,10 +1,12 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Icon } from '@/components/maccii/Header';
+import { useRouter } from '@/lib/router';
 import { getServices } from '@/data/maccii';
+import { Icon } from '@/components/maccii/Header';
 import { cn } from '@/lib/utils';
+import { servicesApi } from '@/lib/admin-api';
 
 const stats = [
   { label: 'Services gérés', value: getServices('fr').length, icon: 'briefcase', color: 'bg-primary', href: '/admin/services' },
@@ -23,6 +25,31 @@ const quickActions = [
 ];
 
 export default function AdminDashboard() {
+  const [dbStats, setDbStats] = useState({ services: 0, testimonials: 0, navItems: 0 })
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    async function loadStats() {
+      try {
+        const [services, testimonials, navItems] = await Promise.all([
+          servicesApi.getAll('FR'),
+          fetch('/api/admin/testimonials?lang=FR').then(r => r.json()).catch(() => []),
+          fetch('/api/admin/navigation?lang=FR').then(r => r.json()).catch(() => []),
+        ])
+        setDbStats({
+          services: services.length,
+          testimonials: testimonials.length,
+          navItems: navItems.filter((n: any) => !n.parentId).length,
+        })
+      } catch (error) {
+        console.error('Failed to load stats:', error)
+      } finally {
+        setLoading(false)
+      }
+    }
+    loadStats()
+  }, [])
+
   return (
     <div className="space-y-8">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -44,7 +71,12 @@ export default function AdminDashboard() {
             <div className="flex items-start justify-between">
               <div>
                 <p className="text-sm font-medium text-muted-foreground">{stat.label}</p>
-                <p className="mt-2 text-3xl font-extrabold text-ink">{stat.value}</p>
+                <p className="mt-2 text-3xl font-extrabold text-ink">
+                  {stat.label === 'Services gérés' && loading ? '...' : 
+                   stat.label === 'Services gérés' ? dbStats.services :
+                   stat.label === 'Témoignages' ? dbStats.testimonials :
+                   stat.label === 'Éléments navigation' ? dbStats.navItems : stat.value}
+                </p>
               </div>
               <div className={cn('w-12 h-12 rounded-xl flex items-center justify-center text-white shrink-0', stat.color)}>
                 <Icon name={stat.icon} className="w-6 h-6" />

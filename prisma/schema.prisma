@@ -1,9 +1,6 @@
 // This is your Prisma schema file,
 // learn more about it in the docs: https://pris.ly/d/prisma-schema
 
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
-
 generator client {
   provider = "prisma-client-js"
 }
@@ -13,20 +10,432 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+// ==================== AUTH ====================
 model User {
   id        String   @id @default(cuid())
   email     String   @unique
   name      String?
+  password  String?
+  role      Role     @default(EDITOR)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
 
-model Post {
+enum Role {
+  ADMIN
+  EDITOR
+  VIEWER
+}
+
+// ==================== NAVIGATION ====================
+model NavItem {
   id        String   @id @default(cuid())
-  title     String
-  content   String?
-  published Boolean  @default(false)
-  authorId  String
+  label     String
+  href      String
+  order     Int      @default(0)
+  parentId  String?
+  parent    NavItem? @relation("NavHierarchy", fields: [parentId], references: [id])
+  children  NavItem[] @relation("NavHierarchy")
+  language  Language @default(FR)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  @@index([language, parentId])
+}
+
+enum Language {
+  FR
+  EN
+}
+
+// ==================== HOME PAGE ====================
+model HomeHeroSlide {
+  id          String   @id @default(cuid())
+  image       String
+  title       String
+  subtitle    String?
+  buttons     Json
+  order       Int      @default(0)
+  language    Language @default(FR)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model HomeStat {
+  id        String   @id @default(cuid())
+  n         String
+  suffix    String
+  label     String
+  order     Int      @default(0)
+  language  Language @default(FR)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model HomeFeatured {
+  id        String   @id @default(cuid())
+  badge     String
+  title     String
+  text      String
+  image     String
+  href      String
+  order     Int      @default(0)
+  language  Language @default(FR)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model HomeArea {
+  id        String   @id @default(cuid())
+  title     String
+  text      String
+  image     String
+  color     String
+  href      String
+  order     Int      @default(0)
+  language  Language @default(FR)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model HomeStatsBlock {
+  id        String   @id @default(cuid())
+  title     String
+  n         String
+  label     String
+  color     String
+  order     Int      @default(0)
+  language  Language @default(FR)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model HomeBenevolat {
+  id        String   @id @default(cuid())
+  image     String
+  title     String
+  text      String
+  href      String
+  language  Language @default(FR)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model HomeNews {
+  id        String   @id @default(cuid())
+  title     String
+  image     String
+  href      String
+  order     Int      @default(0)
+  language  Language @default(FR)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model HomeStory {
+  id        String   @id @default(cuid())
+  title     String
+  text      String
+  image     String
+  href      String
+  order     Int      @default(0)
+  language  Language @default(FR)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model HomeSupporter {
+  id        String   @id @default(cuid())
+  name      String
+  role      String
+  text      String
+  image     String
+  order     Int      @default(0)
+  language  Language @default(FR)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ==================== ABOUT PAGE ====================
+model AboutHero {
+  id        String   @id @default(cuid())
+  title     String
+  subtitle  String
+  image     String
+  language  Language @default(FR)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model AboutHistoire {
+  id        String   @id @default(cuid())
+  kicker    String
+  title     String
+  subtitle  String
+  paras     Json
+  image     String
+  language  Language @default(FR)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model AboutValeur {
+  id        String   @id @default(cuid())
+  icon      String
+  title     String
+  text      String
+  order     Int      @default(0)
+  language  Language @default(FR)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model AboutFondateur {
+  id        String   @id @default(cuid())
+  title     String
+  paras     Json
+  signature String
+  role      String
+  image     String
+  language  Language @default(FR)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model AboutEquipeMember {
+  id        String   @id @default(cuid())
+  name      String
+  role      String
+  bio       String
+  image     String
+  order     Int      @default(0)
+  language  Language @default(FR)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model AboutGalerieImage {
+  id        String   @id @default(cuid())
+  filename  String
+  caption   String
+  order     Int      @default(0)
+  language  Language @default(FR)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model AboutRealisation {
+  id        String   @id @default(cuid())
+  n         String
+  label     String
+  order     Int      @default(0)
+  language  Language @default(FR)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ==================== SERVICES ====================
+model Service {
+  id                String   @id @default(cuid())
+  slug              String
+  title             String
+  icon              String
+  short             String
+  desc              Json
+  programs          Json
+  statN             String
+  statLabel         String
+  image             String
+  hero              String
+  testimonialName   String?
+  testimonialRole   String?
+  testimonialText   String?
+  testimonialImage  String?
+  order             Int      @default(0)
+  language          Language @default(FR)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@unique([slug, language])
+  @@index([language, slug])
+}
+
+// ==================== TESTIMONIALS ====================
+model Testimonial {
+  id        String   @id @default(cuid())
+  text      String
+  tag       String
+  name      String
+  role      String
+  city      String
+  image     String
+  order     Int      @default(0)
+  language  Language @default(FR)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model TestimonialVideo {
+  id        String   @id @default(cuid())
+  title     String
+  text      String
+  image     String
+  order     Int      @default(0)
+  language  Language @default(FR)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model TestimonialStats {
+  id        String   @id @default(cuid())
+  n         String
+  label     String
+  order     Int      @default(0)
+  language  Language @default(FR)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model TestimonialCTA {
+  id        String   @id @default(cuid())
+  title     String
+  text      String
+  language  Language @default(FR)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ==================== CONTACT ====================
+model ContactHero {
+  id        String   @id @default(cuid())
+  title     String
+  subtitle  String
+  language  Language @default(FR)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model ContactInfo {
+  id        String   @id @default(cuid())
+  icon      String
+  title     String
+  lines     Json
+  order     Int      @default(0)
+  language  Language @default(FR)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model ContactCTA {
+  id        String   @id @default(cuid())
+  title     String
+  text      String
+  language  Language @default(FR)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ==================== VOLUNTEER ====================
+model VolunteerHero {
+  id        String   @id @default(cuid())
+  title     String
+  subtitle  String
+  language  Language @default(FR)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model VolunteerAvantage {
+  id        String   @id @default(cuid())
+  icon      String
+  title     String
+  text      String
+  order     Int      @default(0)
+  language  Language @default(FR)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model VolunteerFormConfig {
+  id              String   @id @default(cuid())
+  niveaux         Json
+  disponibilites  Json
+  domaines        Json
+  consentement    String
+  language        Language @default(FR)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model VolunteerFAQ {
+  id        String   @id @default(cuid())
+  q         String
+  a         String
+  order     Int      @default(0)
+  language  Language @default(FR)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ==================== FOOTER ====================
+model FooterLink {
+  id        String   @id @default(cuid())
+  section   String
+  label     String
+  href      String
+  order     Int      @default(0)
+  language  Language @default(FR)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model FooterSocial {
+  id        String   @id @default(cuid())
+  label     String
+  icon      String
+  href      String
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model FooterLegal {
+  id            String   @id @default(cuid())
+  rightsFR      String
+  rightsEN      String
+  credit        String
+  newsletterFR  String
+  newsletterEN  String
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+// ==================== SETTINGS ====================
+model SiteSettings {
+  id              String   @id @default(cuid())
+  siteName        String   @default("MAC.CII")
+  description     String
+  phone           String
+  email           String
+  address         String
+  foundedYear     Int      @default(2015)
+  maintenance     Boolean  @default(false)
+  defaultTitleFR  String
+  defaultTitleEN  String
+  defaultDescFR   String
+  defaultDescEN   String
+  ogImage         String
+  favicon         String
+  twitterCard     String   @default("summary_large_image")
+  defaultLang     Language @default(FR)
+  keywords        String
+  analyticsId     String?
+  smtpHost        String?
+  smtpPort        Int?
+  smtpUser        String?
+  smtpPass        String?
+  fromEmail       String?
+  fromName        String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
 }

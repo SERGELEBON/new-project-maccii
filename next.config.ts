@@ -7,8 +7,10 @@ const nextConfig: NextConfig = {
     ignoreBuildErrors: true,
   },
   reactStrictMode: false,
-  // Disable Turbopack due to issues with special characters in path (é in Téléchargements)
-  turbo: false,
+  // Set Turbopack root to current directory to avoid issues with special characters
+  turbopack: {
+    root: __dirname,
+  },
 };
 
 export default nextConfig;
