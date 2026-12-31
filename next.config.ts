@@ -7,6 +7,8 @@ const nextConfig: NextConfig = {
     ignoreBuildErrors: true,
   },
   reactStrictMode: false,
+  // Disable Turbopack due to issues with special characters in path (é in Téléchargements)
+  turbo: false,
 };
 
 export default nextConfig;
